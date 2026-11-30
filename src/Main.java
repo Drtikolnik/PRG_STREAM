@@ -105,6 +105,123 @@ void main() {
 
 
 
+/// DALŠÍ OPERACE
+
+    //.sorted();
+
+
+
+
+
+
+///ZÁVĚR----------------------------------------------------------------------------------------------------------------
+
+    List<Person> people = new ArrayList<>();
+    people.add(new Person("Anna",10));
+    people.add(new Person("Petr",20));
+    people.add(new Person("Karel",30));
+    people.add(new Person("Pavel",40));
+    people.add(new Person("Ultron",50));
+    people.add(new Person("Lindeman",60));
+    people.add(new Person("Churchill",60));
+    people.add(new Person("Rosevelt",60));
+    people.add(new Person("Stalina",60));
+    people.add(new Person("Beneš",60));
+
+
+    Predicate<Person> vek = person -> person.getAge() > 18;
+    Predicate<Person> vekLess = person -> person.getAge() < 18;
+    Supplier<List<Person>> personFactory = ArrayList::new;
+    List<Person> nad18 = personFactory.get();
+    List<Person> pod18 = personFactory.get();
+
+
+      people.stream()
+            .filter(vek)
+            .sorted(Comparator.comparing(Person::getAge))
+            .forEach(System.out::println);
+
+      long adults = people.stream()
+              .filter(vek)
+              .count();
+      long minors = people.size() - adults;
+
+    double prumVek = people.stream().mapToInt(Person::getAge).average().orElse(0.0);
+    System.out.println(prumVek);
+
+    List<Person> moreThen18 = people.stream()
+            .filter(vek)
+            .toList();
+
+    List<Person> lessThen18 = people.stream()
+            .filter(vekLess)
+            .toList();
+
+    System.out.println(moreThen18);
+    System.out.println(lessThen18);
+
+
+
+
+
+///FUNKČNÍ ROZHRANÍ-----------------------------------------------------------------------------------------------------
+
+    ///PREDICATE------
+    //vzor
+    Predicate<String> longName = s -> s.length() > 3;
+    System.out.println(longName.test("Anna"));
+    //vzor
+
+    /// ukol 1 - sude cislo
+    Predicate<Integer> sudeCislo = s -> s%2 == 0;
+    IntStream.rangeClosed(1, 10)
+            .boxed()
+            .filter(sudeCislo)
+            .forEach(System.out::println);
+
+
+
+    ///FUNCION------
+    //vzor
+    Function<String, Integer> lengthFn = s -> s.length();
+    System.out.println(lengthFn.apply("Anna"));
+    //vzor
+
+    /// ukol 1 - int na text
+    Function<Integer, String> cisloNaText = s -> "Cislo: " +s;
+    List<Integer> numbers = List.of(1,2,3,4,5);
+
+    numbers.stream()
+            .map(cisloNaText)
+            .forEach(System.out::println);
+
+
+
+    ///CONSUMER------
+    //vzor
+    Consumer<String> printer = s-> System.out.println("->" +s);
+    printer.accept("Ahoj");
+    //vzor
+
+    /// ukol 1 - vypis ve formatu
+    Consumer<Integer> printCislo = s-> System.out.println("[" +s+ "]");
+    List<Integer> listCisel = List.of(3, 7, 10);
+
+    listCisel.stream()
+            .forEach(System.out::println);
+
+
+
+    /// ukol 2 -
+
+
+
+
+
+
+
+
+
 
 
 
