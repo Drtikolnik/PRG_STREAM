@@ -212,18 +212,56 @@ void main() {
 
 
 
-    /// ukol 2 -
+
+    ///SUPPLIER------
+    //vzor
+    Supplier<Double> randomGen = ()-> Math.random();
+    System.out.println(randomGen.get());
+    //vzor
+
+    /// ukol 1 - vypis ve formatu
+    Supplier<Integer> randomInt = ()-> (int) (Math.random() * (100-1) +1);
+    System.out.println(randomGen.get());
+
+    Stream.generate(randomInt)
+            .limit(5)
+            .forEach(System.out::println);
+
+
+
+
+
+    ///COMPARATOR------
+    //vzor
+    Comparator<String> byLength = (s1, s2) -> a.length() - b.length();
+    //vzor
+
+    /// ukol 1 - vypis ve formatu
+    Comparator<String> vf = (c, d) -> a.length() - b.length();
+
+    List<String> jmena = List.of("Anna", "Petr", "Karel", "Pavel", "Ultron");
+    names.stream()
+            .sorted(byLength)
+            .forEach(System.out::println);
 
 
 
 
 
 
+    ///FINAL KOMPLEXNÍ ZADÁNÍ-------------------------------------------------------------------------------------------
 
+    Predicate<Integer> divideBy5 = s -> s%5 == 0; // vybere cisla deliteln 5
+    Function<Integer, String> toText = s -> "Cislo: " +s; // prevede ns text
+    Comparator<String> byLengthInt = (int1String, int2String) -> int1String.length() - int2String.length(); // seradi texty podle velikosti
+    Consumer<String> print = s -> System.out.println("->" +s); // vypise
 
-
-
-
+    //List<Integer> cisla = List.of(IntStream.rangeClosed(1, 50));
+    IntStream.rangeClosed(1, 50).boxed()
+            .filter(divideBy5)
+            .map(toText)
+            .sorted(byLengthInt)
+            .forEach(print);
 
 
 
